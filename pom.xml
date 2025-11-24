@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>project</groupId>
+    <artifactId>software_testing</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>20</maven.compiler.source>
+        <maven.compiler.target>20</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.0</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>5.10.0</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>5.10.1</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>2.22.2</version>
+                <configuration>
+                    <includes>
+                        <include>**/*Test.java</include>
+                    </includes>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <version>1.15.2</version>
+                <configuration>
+                    <verbose>true</verbose>
+                    <timeoutConstant>10000</timeoutConstant>
+                    <threads>4</threads>
+
+                    <mutators>
+<!--                        <mutator>CONDITIONALS_BOUNDARY</mutator>-->
+<!--                        <mutator>EMPTY_RETURNS</mutator>-->
+<!--                        <mutator>FALSE_RETURNS</mutator>-->
+<!--                        <mutator>INCREMENTS</mutator>-->
+<!--                        <mutator>INVERT_NEGS</mutator>-->
+<!--                        <mutator>MATH</mutator>-->
+<!--                        <mutator>NEGATE_CONDITIONALS</mutator>-->
+<!--                        <mutator>NULL_RETURNS</mutator>-->
+<!--                        <mutator>PRIMITIVE_RETURNS</mutator>-->
+<!--                        <mutator>TRUE_RETURNS</mutator>-->
+<!--                        <mutator>VOID_METHOD_CALLS</mutator>-->
+<!--                        <mutator>NON_VOID_METHOD_CALLS</mutator>-->
+<!--                        <mutator>EXPERIMENTAL_ARGUMENT_PROPAGATION</mutator>-->
+<!--                        <mutator>EXPERIMENTAL_NAKED_RECEIVER</mutator>-->
+
+<!--                        All    -->
+                        <mutator>ALL</mutator>
+
+<!--                        Default-->
+<!--                        <mutator>DEFAULTS</mutator>                        -->
+
+<!--                        More Comprehensive Testing-->
+<!--                        <mutator>STRONGER</mutator>-->
+                    </mutators>
+
+
+
+
+
+                </configuration>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.pitest</groupId>
+                        <artifactId>pitest-junit5-plugin</artifactId>
+                        <version>1.2.1</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>
